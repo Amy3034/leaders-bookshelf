@@ -9,25 +9,25 @@
 <meta property="og:description" content="올해의 책 한 권과 12/15(화) 공덕 모임 참석 여부를 알려주세요.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Silkscreen:wght@400;700&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neodgm/neodgm-webfont@1.530/neodgm/style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Dodum&family=Silkscreen:wght@400;700&display=swap">
 <style>
 /* Layout: one pixel "cartridge" window centered on a snowy night, a hand-drawn pixel bookshelf on top, one question per screen below. Single deliberate night-scene look in both themes. */
 :root {
-  --night: #16243a;      /* winter night sky */
-  --night-2: #1f3352;
-  --paper: #fbf4e4;      /* cream panel */
-  --ink: #2a1f1a;        /* dark cocoa text */
-  --ink-soft: #6b5a4c;
-  --red: #c8323c;        /* ribbon red */
-  --red-dark: #8e1f2a;
-  --green: #2f7a4a;      /* pine */
-  --green-dark: #1d4f30;
-  --gold: #f2b63d;       /* star gold */
-  --snow: #ffffff;
-  --line: #2a1f1a;
-  --f-title: "NeoDunggeunmo", "Apple SD Gothic Neo", "Malgun Gothic", monospace;
-  --f-display: "NeoDunggeunmo", "Apple SD Gothic Neo", "Malgun Gothic", monospace;
+  /* Palette kept to three: night ink, cream, ribbon red */
+  --night: #131a24;      /* night ink: page ground */
+  --night-2: #1b2431;
+  --paper: #f6efe0;      /* cream panel */
+  --ink: #131a24;        /* text = night ink */
+  --ink-soft: #5d6470;
+  --red: #d63a3a;        /* the one accent */
+  --red-dark: #9c2329;
+  --green: #131a24;      /* legacy names now map onto ink */
+  --green-dark: #000000;
+  --gold: #f6efe0;       /* legacy name now maps onto cream */
+  --snow: #f6efe0;
+  --line: #131a24;
+  --f-title: "Black Han Sans", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --f-display: "Black Han Sans", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --f-body: "Gowun Dodum", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --f-pixel: "Silkscreen", "Courier New", monospace;
   --px: 4px;
@@ -69,11 +69,14 @@ body {
 .top { text-align: center; color: var(--snow); display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .eyebrow { font-family: var(--f-pixel); font-size: 12px; letter-spacing: .12em; color: var(--gold); text-transform: uppercase; }
 h1 {
-  font-family: var(--f-title); font-weight: normal; letter-spacing: 0; margin: 0;
-  font-size: 32px; line-height: 1.25; text-wrap: balance;
-  text-shadow: 3px 3px 0 var(--red-dark);
+  font-family: var(--f-title); font-weight: normal; margin: 0;
+  font-size: clamp(52px, 16vw, 92px); line-height: .98; letter-spacing: -0.03em;
+  color: var(--snow); transform: skewX(-8deg);
+  display: flex; flex-direction: column; align-items: center;
 }
-h1 .hl { color: var(--gold); }
+h1 .l2 { color: var(--red); }
+.arc { width: min(360px, 84vw); height: auto; display: block; margin-bottom: -6px; overflow: visible; }
+.arc text { font-family: var(--f-title); font-size: 21px; fill: var(--snow); letter-spacing: .02em; }
 
 .shelf { padding: 0; overflow: hidden; }
 #shelfCanvas { display: block; width: 100%; height: auto; image-rendering: pixelated; image-rendering: crisp-edges; }
@@ -91,11 +94,11 @@ h1 .hl { color: var(--gold); }
 
 .step { display: flex; flex-direction: column; gap: 16px; }
 .q-num { font-family: var(--f-pixel); font-size: 12px; color: var(--red); letter-spacing: .1em; }
-h2 { font-family: var(--f-display); font-weight: normal; font-size: 32px; line-height: 1.375; margin: 0; text-wrap: balance; color: var(--ink); }
+h2 { font-family: var(--f-display); font-weight: normal; font-size: 28px; line-height: 1.3; letter-spacing: -0.01em; margin: 0; text-wrap: balance; color: var(--ink); }
 .hint { margin: -8px 0 0; color: var(--ink-soft); font-size: 14px; }
 
 .field { display: flex; flex-direction: column; gap: 6px; }
-label { font-family: var(--f-display); font-weight: normal; font-size: 16px; color: var(--ink); }
+label { font-family: var(--f-display); font-weight: normal; font-size: 17px; color: var(--ink); }
 input[type="text"], textarea {
   font: inherit; color: var(--ink); background: #fffdf7;
   border: 0; outline: 0; width: 100%;
@@ -112,7 +115,7 @@ input:focus-visible, textarea:focus-visible { box-shadow: inset 0 0 0 3px var(--
   box-shadow: inset 0 0 0 3px var(--green-dark);
 }
 .event dt { font-family: var(--f-pixel); font-size: 11px; letter-spacing: .08em; color: var(--gold); padding-top: 3px; }
-.event dd { margin: 0; font-family: var(--f-display); font-weight: normal; font-size: 16px; line-height: 1.75; }
+.event dd { margin: 0; font-family: var(--f-display); font-weight: normal; font-size: 18px; line-height: 1.6; }
 
 .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 @media (max-width: 420px) { .choices { grid-template-columns: 1fr; } }
@@ -126,7 +129,7 @@ input:focus-visible, textarea:focus-visible { box-shadow: inset 0 0 0 3px var(--
 }
 .choice:hover { transform: translateY(-2px); }
 .choice:focus-visible { outline: 3px dashed var(--gold); outline-offset: 4px; }
-.choice .c-title { font-family: var(--f-display); font-weight: normal; font-size: 16px; margin-bottom: 4px; display: block; }
+.choice .c-title { font-family: var(--f-display); font-weight: normal; font-size: 19px; margin-bottom: 4px; display: block; }
 .choice .c-sub { font-size: 13px; color: var(--ink-soft); }
 .choice canvas { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; image-rendering: pixelated; }
 .choice[aria-pressed="true"] { background: var(--red); color: var(--snow); box-shadow: inset 0 0 0 3px var(--red-dark), 0 4px 0 0 var(--red-dark); }
@@ -136,7 +139,7 @@ input:focus-visible, textarea:focus-visible { box-shadow: inset 0 0 0 3px var(--
 
 .actions { display: flex; gap: 12px; justify-content: space-between; align-items: center; flex-wrap: wrap; }
 .btn {
-  font-family: var(--f-display); font-weight: normal; font-size: 16px; cursor: pointer; border: 0;
+  font-family: var(--f-display); font-weight: normal; font-size: 18px; cursor: pointer; border: 0;
   padding: 12px 22px; color: var(--snow); background: var(--red);
   box-shadow: inset 0 0 0 3px var(--red-dark), 0 4px 0 0 var(--red-dark);
   transition: transform .08s;
@@ -186,10 +189,13 @@ input:focus-visible, textarea:focus-visible { box-shadow: inset 0 0 0 3px var(--
 
 @media (prefers-reduced-motion: reduce) { .btn, .choice { transition: none; } }
 .req { color: var(--red); }
-/* Neo둥근모 is drawn on a 16px grid: keep it at 16/32/48px and never fake bold */
 h1, h2, label, .event dd, .choice .c-title, .btn, .lead strong { font-synthesis: none; }
-@media (min-width: 520px) { h1 { font-size: 48px; } }
-@media (max-width: 519px) { h2 { font-size: 24px; } }
+@media (max-width: 420px) { h2 { font-size: 24px; } }
+.input-focus-fix {}
+input:focus-visible, textarea:focus-visible { box-shadow: inset 0 0 0 3px var(--red), inset 4px 4px 0 3px #f3dcd6 !important; }
+input[type="text"], textarea { box-shadow: inset 0 0 0 3px var(--line), inset 4px 4px 0 3px #e9e0cc; }
+.notice { background: #fbf7ee; box-shadow: inset 0 0 0 2px var(--ink-soft); }
+.foot { color: #6f7784; }
 
 .nowrap { white-space: nowrap; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
@@ -201,8 +207,11 @@ h1, h2, label, .event dd, .choice .c-title, .btn, .lead strong { font-synthesis:
 
 <main class="wrap">
   <header class="top">
-    <div class="eyebrow">★ Leaders' Shelf · 2026 ★</div>
-    <h1>리더들의 <span class="hl">책장</span> 훔쳐보기</h1>
+    <h1 aria-label="리더들의 책장 훔쳐보기">
+      <svg class="arc" viewBox="0 0 360 70" aria-hidden="true"><path id="arcPath" d="M 20 66 Q 180 -4 340 66" fill="none"></path><text text-anchor="middle"><textPath href="#arcPath" startOffset="50%">2026 크리스마스 북토크 사전 설문</textPath></text></svg>
+      <span class="l1">리더들의 책장</span>
+      <span class="l2">훔쳐보기</span>
+    </h1>
   </header>
 
   <div class="pix shelf"><canvas id="shelfCanvas" width="140" height="64" aria-label="크리스마스 장식이 달린 도트 책장 그림" role="img"></canvas></div>
@@ -324,9 +333,9 @@ h1, h2, label, .event dd, .choice .c-title, .btn, .lead strong { font-synthesis:
 
   /* ---------- palette for pixel art ---------- */
   const C = {
-    ".": null, "k": "#2a1f1a", "r": "#c8323c", "R": "#8e1f2a", "g": "#2f7a4a", "G": "#1d4f30",
-    "y": "#f2b63d", "w": "#ffffff", "b": "#7a4a2a", "B": "#5a3218", "c": "#fbf4e4", "n": "#3a6ea5",
-    "p": "#e88aa0", "s": "#cfe3f5", "o": "#e2763a"
+    ".": null, "k": "#131a24", "r": "#d63a3a", "R": "#9c2329", "g": "#2f6b47", "G": "#1f4a31",
+    "y": "#f6efe0", "w": "#ffffff", "b": "#5d6470", "B": "#3a4454", "c": "#f6efe0", "n": "#2b3442",
+    "p": "#d63a3a", "s": "#e3d9c4", "o": "#d63a3a"
   };
   function drawGrid(ctx, rows, ox = 0, oy = 0) {
     rows.forEach((row, y) => { [...row].forEach((ch, x) => { const col = C[ch]; if (col) { ctx.fillStyle = col; ctx.fillRect(ox + x, oy + y, 1, 1); } }); });
@@ -347,7 +356,7 @@ h1, h2, label, .event dd, .choice .c-title, .btn, .lead strong { font-synthesis:
   const W = shelf.width, H = shelf.height;
   let seed = 7;
   const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const bookCols = ["#c8323c", "#2f7a4a", "#3a6ea5", "#f2b63d", "#e88aa0", "#e2763a", "#fbf4e4", "#8e1f2a", "#1d4f30"];
+  const bookCols = ["#d63a3a", "#9c2329", "#f6efe0", "#e3d9c4", "#2b3442", "#d63a3a", "#f6efe0", "#5d6470"];
   const books = [];
   function layoutBooks(x0, x1, baseY, maxH) {
     let x = x0;
@@ -365,25 +374,25 @@ h1, h2, label, .event dd, .choice .c-title, .btn, .lead strong { font-synthesis:
   layoutBooks(sx0 + 3, sx1 - 22, mid - 1, 20);
   layoutBooks(sx0 + 3, sx1 - 3, bot - 1, 18);
   const lights = [];
-  for (let i = 0; i < 14; i++) lights.push({ x: sx0 + 2 + i * ((sx1 - sx0 - 4) / 13), c: ["#c8323c", "#f2b63d", "#2f7a4a", "#3a6ea5"][i % 4] });
+  for (let i = 0; i < 14; i++) lights.push({ x: sx0 + 2 + i * ((sx1 - sx0 - 4) / 13), c: ["#d63a3a", "#f6efe0"][i % 2] });
 
   function drawShelf(t) {
     sctx.clearRect(0, 0, W, H);
     // wall
-    sctx.fillStyle = "#f6ead0"; sctx.fillRect(0, 0, W, H);
-    sctx.fillStyle = "#efdfbf";
+    sctx.fillStyle = "#f6efe0"; sctx.fillRect(0, 0, W, H);
+    sctx.fillStyle = "#e9e0cc";
     for (let y = 2; y < H; y += 6) for (let x = (y / 6) % 2 ? 0 : 3; x < W; x += 6) sctx.fillRect(x, y, 1, 1);
     // frame
-    sctx.fillStyle = "#5a3218"; sctx.fillRect(sx0 - 3, top - 3, sx1 - sx0 + 6, bot - top + 6);
-    sctx.fillStyle = "#3e220f"; sctx.fillRect(sx0, top, sx1 - sx0, bot - top);
+    sctx.fillStyle = "#131a24"; sctx.fillRect(sx0 - 3, top - 3, sx1 - sx0 + 6, bot - top + 6);
+    sctx.fillStyle = "#1b2431"; sctx.fillRect(sx0, top, sx1 - sx0, bot - top);
     // shelf boards
-    sctx.fillStyle = "#7a4a2a"; sctx.fillRect(sx0, mid - 1, sx1 - sx0, 3); sctx.fillRect(sx0 - 3, bot, sx1 - sx0 + 6, 3);
-    sctx.fillStyle = "#9a6238"; sctx.fillRect(sx0, mid - 1, sx1 - sx0, 1);
+    sctx.fillStyle = "#3a4454"; sctx.fillRect(sx0, mid - 1, sx1 - sx0, 3); sctx.fillRect(sx0 - 3, bot, sx1 - sx0 + 6, 3);
+    sctx.fillStyle = "#5d6470"; sctx.fillRect(sx0, mid - 1, sx1 - sx0, 1);
     // books
     books.forEach((b) => {
       sctx.fillStyle = b.c; sctx.fillRect(b.x, b.y, b.w, b.h);
       sctx.fillStyle = "rgba(0,0,0,.25)"; sctx.fillRect(b.x + b.w - 1, b.y, 1, b.h);
-      if (b.band) { sctx.fillStyle = b.c === "#f2b63d" ? "#8e1f2a" : "#f2b63d"; sctx.fillRect(b.x, b.y + 2, b.w - 1, 1); sctx.fillRect(b.x, b.y + b.h - 3, b.w - 1, 1); }
+      if (b.band) { sctx.fillStyle = (b.c === "#f6efe0" || b.c === "#e3d9c4") ? "#d63a3a" : "#f6efe0"; sctx.fillRect(b.x, b.y + 2, b.w - 1, 1); sctx.fillRect(b.x, b.y + b.h - 3, b.w - 1, 1); }
     });
     // mini tree on upper shelf right
     drawGrid(sctx, ["....y....", "...yyy...", "....g....", "...ggg...", "..grggg..", "...ggg...", "..gggyg..", ".ggrgggg.", "..ggggg..", ".gggggrg.", "ggyggggg.", "....b....", "...rrr..."], sx1 - 19, mid - 14);
@@ -392,12 +401,12 @@ h1, h2, label, .event dd, .choice .c-title, .btn, .lead strong { font-synthesis:
     const wx = Math.floor(W / 2) - 5;
     drawGrid(sctx, ["...ggg...", ".gg...gg.", "g.......g", "g.......g", "g.......g", ".gg...gg.", "...grg...", "...r.r..."], wx, 0);
     // string lights (garland)
-    sctx.fillStyle = "#1d4f30";
+    sctx.fillStyle = "#1f4a31";
     for (let x = sx0 - 3; x < sx1 + 3; x++) { const y = top - 3 + Math.round(Math.sin((x - sx0) / 4.2) * 1.2 + 1.5); sctx.fillRect(x, y, 1, 1); }
     lights.forEach((l, i) => {
       const on = reduceMotion ? true : (Math.floor(t / 450) + i) % 3 !== 0;
       const y = top - 3 + Math.round(Math.sin((l.x - sx0) / 4.2) * 1.2 + 1.5) + 1;
-      sctx.fillStyle = on ? l.c : "#5b4a3a"; sctx.fillRect(Math.round(l.x), y, 2, 2);
+      sctx.fillStyle = on ? l.c : "#3a4454"; sctx.fillRect(Math.round(l.x), y, 2, 2);
       if (on) { sctx.fillStyle = "rgba(255,255,255,.7)"; sctx.fillRect(Math.round(l.x), y, 1, 1); }
     });
     // side presents on the floor
@@ -486,7 +495,7 @@ h1, h2, label, .event dd, .choice .c-title, .btn, .lead strong { font-synthesis:
     $("sumReason").textContent = state.reason;
     $("sumAttend").textContent = state.attend === "yes" ? "참석할게요 · 12/15(화) 11:00 공덕" : "이번엔 어려워요";
     $("doneMsg").textContent = state.attend === "yes" ? "소중한 추천 고마워요. 12월 15일 공덕에서 만나요!" : "소중한 추천 고마워요. 모임에서 리더님의 책도 함께 소개할게요.";
-    myBookColor = state.attend === "yes" ? "#c8323c" : "#2f7a4a";
+    myBookColor = state.attend === "yes" ? "#d63a3a" : "#f6efe0";
     if (reduceMotion) drawShelf(0);
   }
 
