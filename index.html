@@ -9,8 +9,7 @@
 <meta property="og:description" content="올해의 책 한 권과 12/15(화) 공덕 모임 참석 여부를 알려주세요.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Silkscreen:wght@400;700&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2.0.5/fonts/static/woff2/SUIT.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Dodum&family=Silkscreen:wght@400;700&display=swap">
 <style>
 /* Layout: one pixel "cartridge" window centered on a snowy night, a hand-drawn pixel bookshelf on top, one question per screen below. Single deliberate night-scene look in both themes. */
 :root {
@@ -27,8 +26,8 @@
   --gold: #f6efe0;       /* legacy name now maps onto cream */
   --snow: #f6efe0;
   --line: #131a24;
-  --f-title: "SUIT", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  --f-display: "SUIT", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --f-title: "Black Han Sans", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --f-display: "Black Han Sans", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --f-body: "Gowun Dodum", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --f-pixel: "Silkscreen", "Courier New", monospace;
   --px: 4px;
@@ -70,14 +69,14 @@ body {
 .top { text-align: center; color: var(--snow); display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .eyebrow { font-family: var(--f-pixel); font-size: 12px; letter-spacing: .12em; color: var(--gold); text-transform: uppercase; }
 h1 {
-  font-family: var(--f-title); font-weight: 900; margin: 0;
-  font-size: clamp(50px, 15vw, 88px); line-height: 1.02; letter-spacing: -0.05em;
+  font-family: var(--f-title); font-weight: normal; margin: 0;
+  font-size: clamp(52px, 16vw, 92px); line-height: .98; letter-spacing: -0.03em;
   color: var(--snow); transform: skewX(-8deg);
   display: flex; flex-direction: column; align-items: center;
 }
 h1 .l2 { color: var(--red); }
 .arc { width: min(360px, 84vw); height: auto; display: block; margin-bottom: -6px; overflow: visible; }
-.arc text { font-family: var(--f-title); font-weight: 800; font-size: 20px; fill: var(--snow); letter-spacing: .02em; }
+.arc text { font-family: var(--f-title); font-size: 21px; fill: var(--snow); letter-spacing: .02em; }
 
 .shelf { padding: 0; overflow: hidden; }
 #shelfCanvas { display: block; width: 100%; height: auto; image-rendering: pixelated; image-rendering: crisp-edges; }
@@ -95,11 +94,11 @@ h1 .l2 { color: var(--red); }
 
 .step { display: flex; flex-direction: column; gap: 16px; }
 .q-num { font-family: var(--f-pixel); font-size: 12px; color: var(--red); letter-spacing: .1em; }
-h2 { font-family: var(--f-display); font-weight: 800; font-size: 26px; line-height: 1.35; letter-spacing: -0.03em; margin: 0; text-wrap: balance; color: var(--ink); }
+h2 { font-family: var(--f-display); font-weight: normal; font-size: 28px; line-height: 1.3; letter-spacing: -0.01em; margin: 0; text-wrap: balance; color: var(--ink); }
 .hint { margin: -8px 0 0; color: var(--ink-soft); font-size: 14px; }
 
 .field { display: flex; flex-direction: column; gap: 6px; }
-label { font-family: var(--f-display); font-weight: 700; font-size: 16px; color: var(--ink); }
+label { font-family: var(--f-display); font-weight: normal; font-size: 17px; color: var(--ink); }
 input[type="text"], textarea {
   font: inherit; color: var(--ink); background: #fffdf7;
   border: 0; outline: 0; width: 100%;
@@ -116,7 +115,7 @@ input:focus-visible, textarea:focus-visible { box-shadow: inset 0 0 0 3px var(--
   box-shadow: inset 0 0 0 3px var(--green-dark);
 }
 .event dt { font-family: var(--f-pixel); font-size: 11px; letter-spacing: .08em; color: var(--gold); padding-top: 3px; }
-.event dd { margin: 0; font-family: var(--f-display); font-weight: 700; font-size: 17px; line-height: 1.6; }
+.event dd { margin: 0; font-family: var(--f-display); font-weight: normal; font-size: 18px; line-height: 1.6; }
 
 .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 @media (max-width: 420px) { .choices { grid-template-columns: 1fr; } }
@@ -130,7 +129,7 @@ input:focus-visible, textarea:focus-visible { box-shadow: inset 0 0 0 3px var(--
 }
 .choice:hover { transform: translateY(-2px); }
 .choice:focus-visible { outline: 3px dashed var(--gold); outline-offset: 4px; }
-.choice .c-title { font-family: var(--f-display); font-weight: 800; font-size: 18px; margin-bottom: 4px; display: block; }
+.choice .c-title { font-family: var(--f-display); font-weight: normal; font-size: 19px; margin-bottom: 4px; display: block; }
 .choice .c-sub { font-size: 13px; color: var(--ink-soft); }
 .choice canvas { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; image-rendering: pixelated; }
 .choice[aria-pressed="true"] { background: var(--red); color: var(--snow); box-shadow: inset 0 0 0 3px var(--red-dark), 0 4px 0 0 var(--red-dark); }
@@ -140,7 +139,7 @@ input:focus-visible, textarea:focus-visible { box-shadow: inset 0 0 0 3px var(--
 
 .actions { display: flex; gap: 12px; justify-content: space-between; align-items: center; flex-wrap: wrap; }
 .btn {
-  font-family: var(--f-display); font-weight: 800; font-size: 17px; cursor: pointer; border: 0;
+  font-family: var(--f-display); font-weight: normal; font-size: 18px; cursor: pointer; border: 0;
   padding: 12px 22px; color: var(--snow); background: var(--red);
   box-shadow: inset 0 0 0 3px var(--red-dark), 0 4px 0 0 var(--red-dark);
   transition: transform .08s;
@@ -155,7 +154,7 @@ input:focus-visible, textarea:focus-visible { box-shadow: inset 0 0 0 3px var(--
 .actions .spacer { flex: 1; }
 
 .lead { margin: 0; font-size: 16px; }
-.lead strong { font-family: var(--f-display); font-weight: 800; color: var(--red); }
+.lead strong { font-family: var(--f-display); font-weight: normal; color: var(--red); }
 .notice { font-size: 14px; padding: 10px 12px; background: #fff0d6; box-shadow: inset 0 0 0 2px var(--gold); }
 .notice.err { background: #ffe5e5; box-shadow: inset 0 0 0 2px var(--red); }
 
