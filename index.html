@@ -520,17 +520,39 @@ input:focus-visible, textarea:focus-visible { box-shadow: inset 0 0 0 3px var(--
       id: respId, name: state.name, team: state.team, book: state.book, author: state.author,
       reason: state.reason, attend: state.attend, website: $("website").value
     };
+    const body = JSON.stringify(payload);
+    let saved = false, reason = "";
     try {
       // text/plain keeps this a "simple" request, so Apps Script accepts it without a CORS preflight.
-      const res = await fetch(SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
-      const out = await res.json().catch(() => ({}));
-      if (!res.ok || out.ok === false) throw new Error(out.error || "save_failed");
+      const ctrl = new AbortController(); const tm = setTimeout(() => ctrl.abort(), 30000);
+      const res = await fetch(SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body, signal: ctrl.signal });
+      clearTimeout(tm);
+      const out = await res.json().catch(() => null);
+      if (out && out.ok) saved = true;
+      else if (out && out.error) reason = out.error;
+      else reason = "bad_response_" + res.status;
+    } catch (e) {
+      reason = e && e.name === "AbortError" ? "timeout" : "network";
+    }
+    // If the answer could not be read (blocked by an extension or network), send once more without reading it.
+    // The sheet updates by response ID, so a repeat never creates a duplicate row.
+    if (!saved && (reason === "network" || reason.indexOf("bad_response") === 0)) {
+      try { await fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body }); saved = true; reason = ""; }
+      catch (_) { reason = "network"; }
+    }
+    try {
+      if (!saved) throw new Error(reason);
       hasPrev = true;
       store(Object.assign({}, payload, { savedAt: new Date().toISOString() }));
       $("doneTitle").textContent = "책장에 꽂혔어요!";
       fillDone(); go(4);
     } catch (e) {
-      $("submitErr").textContent = "저장하지 못했어요. 인터넷 연결을 확인하고 다시 제출해 주세요. 계속 안 되면 담당자에게 알려주세요.";
+      const msgs = {
+        missing_fields: "비어 있는 칸이 있어요. 이전 단계로 돌아가 이름, 팀명, 책 제목, 저자, 추천 이유를 모두 채워 주세요.",
+        timeout: "응답이 너무 늦어요. 잠시 후 다시 제출해 주세요.",
+        network: "접수 서버에 연결하지 못했어요. 광고 차단 확장 프로그램을 끄거나 다른 네트워크(예: 휴대폰)에서 다시 시도해 주세요."
+      };
+      $("submitErr").textContent = (msgs[reason] || "저장하지 못했어요. 잠시 후 다시 제출해 주세요.") + " (오류: " + reason + ")";
       $("submitErr").hidden = false;
     } finally {
       submitting = false; $("submitBtn").textContent = "제출하기 ★"; validate();
