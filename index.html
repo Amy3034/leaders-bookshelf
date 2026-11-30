@@ -185,6 +185,7 @@ input:focus-visible, textarea:focus-visible { box-shadow: inset 0 0 0 3px var(--
 
 @media (prefers-reduced-motion: reduce) { .btn, .choice { transition: none; } }
 .req { color: var(--red); }
+.nowrap { white-space: nowrap; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 </style>
 </head>
@@ -267,7 +268,7 @@ input:focus-visible, textarea:focus-visible { box-shadow: inset 0 0 0 3px var(--
     <!-- Q3 -->
     <div class="step" id="s3" hidden>
       <div class="q-num">Q3</div>
-      <h2>&lt;리더들의 책장 훔쳐보기&gt;에 함께하실 수 있나요?</h2>
+      <h2><span class="nowrap">&lt;리더들의 책장 훔쳐보기&gt;에</span> 함께하실 수 있나요?</h2>
       <dl class="event">
         <dt>WHEN</dt><dd>12/15(화) 11:00 – 13:00 (2시간)</dd>
         <dt>WHERE</dt><dd>공덕</dd>
